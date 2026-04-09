@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RapVibe | Rap Artist Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #07070a;
+      --card: rgba(255, 255, 255, 0.07);
+      --text: #ffffff;
+      --muted: #b7b7c9;
+      --primary: #ff2d75;
+      --secondary: #6d5dfc;
+      --accent: #00f0ff;
+      --shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(109, 93, 252, 0.2), transparent 30%),
+        radial-gradient(circle at top right, rgba(255, 45, 117, 0.18), transparent 30%),
+        linear-gradient(135deg, #050507, #0d0d14 50%, #050507);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.8rem;
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    .navbar {
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 12, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .logo span,
+    .footer span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 1.7rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.72)),
+        url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 8%;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      z-index: 2;
+    }
+
+    .tag {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: 5rem;
+      line-height: 1;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-text {
+      color: #ebebf5;
+      max-width: 600px;
+      margin-bottom: 30px;
+      font-size: 1.05rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.35s;
+      display: inline-block;
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 10px 25px rgba(255, 45, 117, 0.3);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .secondary-btn {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-4px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 40px 8%;
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stat-card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      padding: 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .stat-card h2 {
+      font-size: 2.2rem;
+      color: var(--accent);
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 25px;
+      display: block;
+    }
+
+    .glow-box {
+      padding: 8px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      box-shadow: 0 0 35px rgba(109, 93, 252, 0.25);
+    }
+
+    .about-content h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .feature-box {
+      padding: 15px 18px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .music-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .music-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .music-cover {
+      width: 100%;
+      height: 220px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), #111);
+    }
+
+    .music-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .music-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .music-btn {
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .highlight {
+      background:
+        linear-gradient(rgba(7,7,10,0.6), rgba(7,7,10,0.7)),
+        url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      text-align: center;
+    }
+
+    .highlight-content h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .highlight-content p {
+      max-width: 700px;
+      margin: 0 auto 25px;
+      color: #e6e6f0;
+    }
+
+    .tour-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tour-card {
+      display: grid;
+      grid-template-columns: 140px 1fr 150px;
+      align-items: center;
+      gap: 20px;
+      background: rgba(255,255,255,0.05);
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .date {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .tour-card p {
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .tour-btn {
+      text-decoration: none;
+      text-align: center;
+      padding: 12px 20px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 600;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 18px;
+      transition: 0.4s;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 25px rgba(255, 45, 117, 0.25);
+    }
+
+    .fan-box {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      padding: 40px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .fan-box h3 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .fan-box p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .subscribe-form {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .subscribe-form input {
+      padding: 14px 18px;
+      width: 320px;
+      border: none;
+      border-radius: 35px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .subscribe-form button,
+    .contact-form button {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 35px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .contact-info,
+    .contact-form {
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info h3 {
+      margin-bottom: 18px;
+      font-size: 1.8rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .socials {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      text-decoration: none;
+      color: white;
+      background: rgba(255,255,255,0.08);
+      padding: 10px 16px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #cfcfe0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #050507;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .footer p {
+      color: var(--muted);
+    }
+
+    .copy {
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 1100px) {
+      .music-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-container,
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .tour-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        right: 8%;
+        width: 220px;
+        flex-direction: column;
+        background: rgba(8, 8, 12, 0.95);
+        padding: 20px;
+        border-radius: 18px;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 3.2rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.1rem;
+      }
+
+      .music-grid,
+      .gallery-grid,
+      .stats,
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid img {
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Rap<span>Vibe</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#tour">Tour</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="tag">#1 Urban Sound Experience</p>
+      <h1>THE <span>RHYTHM</span> OF<br>THE STREETS</h1>
+      <p class="hero-text">
+        Welcome to the official rap artist website. Explore albums, latest drops,
+        concerts, gallery, fan zone, and the full story behind the beats.
+      </p>
+      <div class="hero-buttons">
+        <a href="#music" class="btn primary-btn">Listen Now</a>
+        <a href="#about" class="btn secondary-btn">Explore More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <h2>25M+</h2>
+      <p>Streams Worldwide</p>
+    </div>
+    <div class="stat-card">
+      <h2>12</h2>
+      <p>Hit Singles</p>
+    </div>
+    <div class="stat-card">
+      <h2>50+</h2>
+      <p>Live Shows</p>
+    </div>
+    <div class="stat-card">
+      <h2>1M+</h2>
+      <p>Fans Community</p>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <div class="section-title">
+      <h2>About The Artist</h2>
+      <p>Story, passion, hustle, and sound</p>
+    </div>
+    <div class="about-container">
+      <div class="about-image">
+        <div class="glow-box">
+          <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80" alt="Rap Artist">
+        </div>
+      </div>
+      <div class="about-content">
+        <h3>Voice of the New Generation</h3>
+        <p>
+          Rising from underground culture to the main stage, this rap artist blends
+          lyrical storytelling, strong beats, emotional depth, and energetic performance.
+          Every track reflects ambition, struggle, success, and real-life hustle.
+        </p>
+        <p>
+          With an unforgettable stage presence and unique flow, the artist has built
+          a loyal fanbase across cities and platforms. Music here is not just sound —
+          it is identity, emotion, and power.
+        </p>
+        <div class="about-features">
+          <div class="feature-box">🔥 Powerful Lyrics</div>
+          <div class="feature-box">🎤 Live Performance</div>
+          <div class="feature-box">🎧 Studio Quality Sound</div>
+          <div class="feature-box">🌍 Global Fanbase</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="music section" id="music">
+    <div class="section-title">
+      <h2>Latest Music</h2>
+      <p>Top tracks and albums</p>
+    </div>
+    <div class="music-grid">
+      <div class="music-card">
+        <div class="music-cover">01</div>
+        <h3>Street Crown</h3>
+        <p>Powerful bars, dark beat, unstoppable energy.</p>
+        <button class="music-btn">Play Preview</button>
+      </div>
+      <div class="music-card">
+        <div class="music-cover">02</div>
+        <h3>Midnight Flow</h3>
+        <p>Smooth rhythm mixed with emotional storytelling.</p>
+        <button class="music-btn">Play Preview</button>
+      </div>
+      <div class="music-card">
+        <div class="music-cover">03</div>
+        <h3>King Mode</h3>
+        <p>High-voltage anthem for dreamers and hustlers.</p>
+        <button class="music-btn">Play Preview</button>
+      </div>
+      <div class="music-card">
+        <div class="music-cover">04</div>
+        <h3>Hood Legend</h3>
+        <p>A raw track inspired by real streets and real growth.</p>
+        <button class="music-btn">Play Preview</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight section">
+    <div class="highlight-content">
+      <h2>NEW ALBUM OUT NOW</h2>
+      <p>
+        Experience a complete journey of rhythm, emotion, ambition, and raw energy.
+        This album brings heavy beats, sharp words, and a modern rap identity.
+      </p>
+      <a href="#" class="btn primary-btn">Stream Album</a>
+    </div>
+  </section>
+
+  <section class="tour section" id="tour">
+    <div class="section-title">
+      <h2>Upcoming Tours</h2>
+      <p>Catch the vibe live</p>
+    </div>
+    <div class="tour-list">
+      <div class="tour-card">
+        <span class="date">12 MAY</span>
+        <div>
+          <h3>Mumbai Live Arena</h3>
+          <p>Massive live show with lights, beats, and crowd energy.</p>
+        </div>
+        <a href="#" class="tour-btn">Book Now</a>
+      </div>
+      <div class="tour-card">
+        <span class="date">24 JUN</span>
+        <div>
+          <h3>Delhi Music Fest</h3>
+          <p>A grand festival stage performance with special guests.</p>
+        </div>
+        <a href="#" class="tour-btn">Book Now</a>
+      </div>
+      <div class="tour-card">
+        <span class="date">06 JUL</span>
+        <div>
+          <h3>Bangalore Night Show</h3>
+          <p>Premium sound, elite visuals, and pure rap experience.</p>
+        </div>
+        <a href="#" class="tour-btn">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery section" id="gallery">
+    <div class="section-title">
+      <h2>Artist Gallery</h2>
+      <p>Moments from stage and studio</p>
+    </div>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=900&q=80" alt="">
+    </div>
+  </section>
+
+  <section class="fan-section section">
+    <div class="section-title">
+      <h2>Fan Zone</h2>
+      <p>Join the movement</p>
+    </div>
+    <div class="fan-box">
+      <h3>Subscribe for Exclusive Drops</h3>
+      <p>Get updates about new songs, tours, merch, and surprise releases.</p>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Join Now</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact section" id="contact">
+    <div class="section-title">
+      <h2>Contact & Booking</h2>
+      <p>Work with the artist</p>
+    </div>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Let’s Connect</h3>
+        <p><strong>Email:</strong> rapvibeofficial@gmail.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Location:</strong> Mumbai, India</p>
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+          <a href="#">Spotify</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="6" placeholder="Write your message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <h2>Rap<span>Vibe</span></h2>
+    <p>Built for music lovers, fans, and stage energy.</p>
+    <p class="copy">© 2026 RapVibe. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+      });
+    });
+
+    document.querySelector(".subscribe-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Thanks for subscribing to RapVibe!");
+    });
+
+    document.querySelector(".contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Your message has been sent successfully!");
+    });
+
+    document.querySelectorAll(".music-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        alert("Music preview feature can be connected with audio files.");
+      });
+    });
+  </script>
+
+</body>
+</html>
